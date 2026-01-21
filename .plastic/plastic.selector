@@ -1,0 +1,3 @@
+repository "My project 2026-01-20_10-19-08/My project@2475894117951@cloud"
+  path "/"
+    smartbranch "/main/development"
