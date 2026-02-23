@@ -31,7 +31,7 @@ class Overpass:
                 
                 blueprints.append({
                     "id": way.id,
-                    "type": way.tags.get("building", "yes"),
+                    "type": way.tags.get("building", "unknow"),
                     "levels": way.tags.get("building:levels", "1"),
                     "geometry": nodes
                 })
