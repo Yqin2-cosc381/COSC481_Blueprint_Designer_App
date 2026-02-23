@@ -51,20 +51,20 @@ jobs:
           username: root
           key: ${{ secrets.DROPLET_SSH_KEY }}
           envs: REGISTRY,IMAGE_NAME,GITHUB_SHA,APP_NAME
-          script: |
-            # 1. Login to DigitalOcean Registry
-            # Note: You must have doctl installed on the droplet OR use a fixed Docker login
-            docker login -u ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }} -p ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }} registry.digitalocean.com
 
-            # 2. Stop and remove the old container (if it exists)
-            docker stop ${{ env.APP_NAME }} || true
-            docker rm ${{ env.APP_NAME }} || true
+      - name: Login to DigitalOcean Registry
+        run:  docker login -u ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }} -p ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }} registry.digitalocean.com
 
-            # 3. Pull the new image
-            docker pull ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
+      - name: Stop and remove the old container (if it exists)
+        run:  |
+          docker stop ${{ env.APP_NAME }} || true
+          docker rm ${{ env.APP_NAME }} || true
 
-            # 4. Run the new container
-            docker run -d \
+      - name: Pull the new image
+        run:  docker pull ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
+
+      - name: Run the new container
+        run:  docker run -d \
               --name ${{ env.APP_NAME }} \
               -p 8000:80 \
               --restart always \
