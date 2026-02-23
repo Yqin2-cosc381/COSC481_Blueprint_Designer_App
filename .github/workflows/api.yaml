@@ -50,6 +50,7 @@ jobs:
           host: ${{ secrets.DROPLET_IP }}
           username: root
           key: ${{ secrets.DROPLET_SSH_KEY }}
+          passphrase: ${{ secrets.SSH_PASSPHRASE }}
           envs: REGISTRY,IMAGE_NAME,GITHUB_SHA,APP_NAME
 
       - name: Login to DigitalOcean Registry
