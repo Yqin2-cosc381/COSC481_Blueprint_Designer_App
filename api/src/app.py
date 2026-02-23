@@ -4,4 +4,4 @@ app = FastAPI()
 
 @app.get("/")
 def read_root():
-    return {"Hello": "Blueprint Designer Api"}
+    return "Welcome Blueprint Designer Api"
