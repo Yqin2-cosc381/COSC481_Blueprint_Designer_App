@@ -17,73 +17,61 @@ env:
   APP_NAME: "blueprint-designer"
 
 jobs:
-  SSH:
+  build:
+    name: "build image"
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./api
     steps:
-      - name: Test SSH Connection
+      - uses: actions/checkout@v4
+
+      - name: Install doctl
+        uses: digitalocean/action-doctl@v2
+        with:
+          token: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}
+
+      - name: Log in to DigitalOcean Container Registry
+        run: doctl registry login --expiry-seconds 1200
+
+      - name: Build Docker image
+        run: docker build -f Dockerfile -t ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }} .
+
+      - name: Push image to DigitalOcean Container Registry
+        run: docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build # Only runs if the build succeeds
+    steps:
+      - name: Deploy to Droplet via SSH
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.DROPLET_IP }}
           username: root
           key: ${{ secrets.DROPLET_SSH_KEY }}
           passphrase: ${{ secrets.SSH_PASSPHRASE }}
+          envs: REGISTRY,IMAGE_NAME,GITHUB_SHA,APP_NAME
           script: |
             echo "Connection Successful!"
             hostname
             whoami
 
-# jobs:
-#   build:
-#     name: "build image"
-#     runs-on: ubuntu-latest
-#     defaults:
-#       run:
-#         working-directory: ./api
-#     steps:
-#       - uses: actions/checkout@v4
+      - name: Login to DigitalOcean Registry
+        run:  docker login -u ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }} -p ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }} registry.digitalocean.com
 
-#       - name: Install doctl
-#         uses: digitalocean/action-doctl@v2
-#         with:
-#           token: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}
+      - name: Stop and remove the old container (if it exists)
+        run:  |
+          docker stop ${{ env.APP_NAME }} || true
+          docker rm ${{ env.APP_NAME }} || true
 
-#       - name: Log in to DigitalOcean Container Registry
-#         run: doctl registry login --expiry-seconds 1200
+      - name: Pull the new image
+        run:  docker pull ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
 
-#       - name: Build Docker image
-#         run: docker build -f Dockerfile -t ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }} .
-
-#       - name: Push image to DigitalOcean Container Registry
-#         run: docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
-
-#   deploy:
-#     runs-on: ubuntu-latest
-#     needs: build # Only runs if the build succeeds
-#     steps:
-#       - name: Deploy to Droplet via SSH
-#         uses: appleboy/ssh-action@v1.0.3
-#         with:
-#           host: ${{ secrets.DROPLET_IP }}
-#           username: root
-#           key: ${{ secrets.DROPLET_SSH_KEY }}
-#           passphrase: ${{ secrets.SSH_PASSPHRASE }}
-#           envs: REGISTRY,IMAGE_NAME,GITHUB_SHA,APP_NAME
-
-#       - name: Login to DigitalOcean Registry
-#         run:  docker login -u ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }} -p ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }} registry.digitalocean.com
-
-#       - name: Stop and remove the old container (if it exists)
-#         run:  |
-#           docker stop ${{ env.APP_NAME }} || true
-#           docker rm ${{ env.APP_NAME }} || true
-
-#       - name: Pull the new image
-#         run:  docker pull ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
-
-#       - name: Run the new container
-#         run: |
-#           docker run -d \
-#           --name ${{ env.APP_NAME }} \
-#           -p 8000:80 \
-#           --restart=always \
-#           ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
+      - name: Run the new container
+        run: |
+          docker run -d \
+          --name ${{ env.APP_NAME }} \
+          -p 8000:80 \
+          --restart=always \
+          ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
