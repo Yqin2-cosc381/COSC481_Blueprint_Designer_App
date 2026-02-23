@@ -56,22 +56,23 @@ jobs:
             echo "Connection Successful!"
             hostname
             whoami
-
-      - name: Login to DigitalOcean Registry
-        run:  docker login -u ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }} -p ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }} registry.digitalocean.com
-
-      - name: Stop and remove the old container (if it exists)
-        run:  |
-          docker stop ${{ env.APP_NAME }} || true
-          docker rm ${{ env.APP_NAME }} || true
-
-      - name: Pull the new image
-        run:  docker pull ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
-
-      - name: Run the new container
-        run: |
-          docker run -d \
-          --name ${{ env.APP_NAME }} \
-          -p 8000:80 \
-          --restart=always \
-          ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
+            # 1. Login to the registry ON THE DROPLET
+            docker login -u ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }} -p ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }} registry.digitalocean.com
+            
+            # 2. Clean up old container
+            docker stop ${{ env.APP_NAME }} || true
+            docker rm ${{ env.APP_NAME }} || true
+            
+            # 3. Pull the specific image
+            docker pull ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
+            
+            # 4. Run the container
+            docker run -d \
+            --name ${{ env.APP_NAME }} \
+            -p 8000:80 \
+            --restart=always \
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
+            
+            # 5. Verify it stayed alive
+            sleep 2
+            docker ps | grep blueprint-designer
