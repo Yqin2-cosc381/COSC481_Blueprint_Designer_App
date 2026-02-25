@@ -25,7 +25,7 @@ USER nonroot
 COPY --chown=nonroot:nonroot pyproject.toml uv.lock ./
 
 # Install dependencies
-# We don't need --mount=type=cache if we are hitting permission issues in /tmp
+# don't need --mount=type=cache if we are hitting permission issues in /tmp
 RUN uv sync --locked --no-install-project
 
 # Copy the rest of the source
