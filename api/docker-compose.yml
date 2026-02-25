@@ -7,8 +7,11 @@ services:
       - MONGO_URI=mongodb://root:blueprint@mongodb:27017/mydatabase?authSource=admin
     depends_on:
       - mongodb
+    networks:
+      - app-network
 
   mongodb:
+    container_name: mongodb_standlone
     image: mongo:latest
     restart: always
     ports:
@@ -18,6 +21,12 @@ services:
       - MONGO_INITDB_ROOT_PASSWORD=blueprint
     volumes:
       - mongo_data:/data/db
+    networks:
+      - app-network
 
 volumes:
   mongo_data:
+
+networks:
+  app-network:
+    external: true

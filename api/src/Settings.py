@@ -9,6 +9,7 @@ class Settings(BaseSettings):
     MONGODB_PASSWORD: SecretStr
     MONGODB_HOST: str
     MONGODB_DATABASE: str
+    MONGO_URI: SecretStr
     
     model_config = SettingsConfigDict(env_file=BASE_DIR / "mongo.env", extra="ignore")
 
