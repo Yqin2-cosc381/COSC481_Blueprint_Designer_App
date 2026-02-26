@@ -36,10 +36,12 @@ jobs:
         run: doctl registry login --expiry-seconds 1200
 
       - name: Build Docker image
-        run: docker build -f Dockerfile -t ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }} .
+        run: docker build -f Dockerfile -t ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }} -t ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest .
 
       - name: Push image to DigitalOcean Container Registry
-        run: docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
+        run: |
+          docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
+          docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
 
   deploy:
     needs: build # Only runs if the build succeeds
@@ -66,7 +68,7 @@ jobs:
             docker rm ${{ env.APP_NAME }} || true
             
             # 3. Pull the specific image
-            docker pull ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
+            docker pull ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
             
             # 4. Run the container
             docker run -d \
@@ -75,8 +77,9 @@ jobs:
             -p 8000:80 \
             --env-file ~/.env \
             --restart=always \
-            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
             
-            # 5. Verify it stayed alive
+            # 5. Clean and Verify it stayed alive
+            docker image prune -f
             sleep 2
             docker ps | grep blueprint-designer
