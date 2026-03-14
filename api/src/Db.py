@@ -1,10 +1,5 @@
 from motor.motor_asyncio import AsyncIOMotorClient,AsyncIOMotorDatabase
-from functools import lru_cache
-from .Settings import Settings
-
-@lru_cache() # Read the file only once
-def get_settings():
-    return Settings()
+from .Settings import get_settings
 
 class Db:
     def __init__(self):

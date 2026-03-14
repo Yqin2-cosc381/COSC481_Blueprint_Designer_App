@@ -9,6 +9,8 @@ dependencies = [
     "geopy>=2.4.1",
     "overpy>=0.7",
     "motor>=3.7.1",
+    "passlib>=1.7.4",
+    "pyjwt>=2.12.1"
 ]
 
 [build-system]

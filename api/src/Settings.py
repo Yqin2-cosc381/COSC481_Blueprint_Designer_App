@@ -1,18 +1,21 @@
 from pydantic import SecretStr,model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from pathlib import Path
+from functools import lru_cache
 
 BASE_DIR = Path(__file__).resolve().parent
 class Settings(BaseSettings):
 
-    model_config = SettingsConfigDict(env_file=BASE_DIR / "mongo.env", extra="ignore")
+    model_config = SettingsConfigDict(env_file=BASE_DIR / "dev.env", extra="ignore")
 
     MONGODB_USER: str|None= None
     MONGODB_PASSWORD: SecretStr|None= None
     MONGODB_HOST: str|None= None
     MONGODB_DATABASE: str|None= None
     MONGO_URI: SecretStr|None = None
-    
+    ACCESS_TOKEN_SECRET: str|None= None
+    REFRESH_TOKEN_SECRET: str|None= None
+
     @model_validator(mode='after')
     def validate_mongo_config(self) -> 'Settings':
         # If MONGO_URI is missing, check for the other four
@@ -26,5 +29,7 @@ class Settings(BaseSettings):
         
         # If MONGO_URI exists, the others are simply ignored
         return self
-    
-settings = Settings()
+
+@lru_cache() # Read the file only once
+def get_settings():
+    return Settings()
