@@ -1,6 +1,6 @@
 # Stage 1: Build the React application
 # Node 22+ is recommended for the latest Vite and React versions
-FROM node:22-alpine AS build
+FROM node:24-alpine AS build
 WORKDIR /app
 
 # Copy dependency files first to leverage Docker layer caching
