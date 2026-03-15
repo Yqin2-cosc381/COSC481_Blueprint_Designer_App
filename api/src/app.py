@@ -1,7 +1,7 @@
 from fastapi import FastAPI,Depends
 from fastapi.middleware.cors import CORSMiddleware
 from .DbHelper import lifespan
-from .routers import blueprint,user
+from .routers import blueprint,user,profile
 from .auth import get_current_user
 from .Settings import  get_settings
 
@@ -16,6 +16,10 @@ app.add_middleware(
 )
 app.include_router(blueprint.router,
     tags=["project"],
+    dependencies=[Depends(get_current_user)]
+)
+app.include_router(profile.router,
+    tags=["profile"],
     dependencies=[Depends(get_current_user)]
 )
 app.include_router(user.router,tags=["token"])

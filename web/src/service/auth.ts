@@ -1,5 +1,4 @@
-// services/auth.service.ts
-const API_URL = "http://159.89.148.62:8001";
+const API_URL = import.meta.env.VITE_API_URL;
 
 export const authService = {
   async signup(data: any) {
@@ -9,8 +8,8 @@ export const authService = {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        email: data.email,
-        username: data.user, // Maps your 'user' field to backend 'username'
+        username: data.email,
+        alias: data.user,
         password: data.password,
       }),
     });

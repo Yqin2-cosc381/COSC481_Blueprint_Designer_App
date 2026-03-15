@@ -3,7 +3,7 @@ import { authService } from "./service/auth"
 
 interface User {
   username: string | null
-  email: string | null
+  alias: string | null
 }
 
 interface Token {
@@ -43,8 +43,8 @@ export const useAppStore = create<appState>((set) => ({
   register: async (data: any) => {
     set({ error: null });
     try {
-      const { username, email } = await authService.signup(data);
-      set({ user: { username, email }, isSignupOpen: false });
+      const { username, alias } = await authService.signup(data);
+      set({ user: { username, alias }, isSignupOpen: false });
       return { success: true };
     } catch (err: any) {
       set({ error: err.message });
@@ -59,6 +59,7 @@ export const useAppStore = create<appState>((set) => ({
       return { success: true };
     } catch (err: any) {
       set({ error: err.message });
+      set({token:null})
       return { success: false, error: err.message };
     }
   },

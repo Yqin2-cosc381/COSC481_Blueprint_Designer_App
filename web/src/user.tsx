@@ -57,7 +57,7 @@ export default function AuthNavbar() {
               className="flex items-center justify-center w-10 h-10 rounded-full bg-indigo-100 border-2 border-transparent hover:border-indigo-300 transition-all"
             >
               <span className="text-sm font-bold text-indigo-700">
-                {user.username?.charAt(0)}
+                {user.alias?.charAt(0)}
               </span>
             </button>
 
@@ -65,7 +65,7 @@ export default function AuthNavbar() {
               <div className="absolute right-0 mt-2 w-56 bg-white border border-slate-200 rounded-xl shadow-xl py-2 z-50">
                 <div className="px-4 py-2 mb-1 border-b border-slate-100">
                   <p className="text-sm font-semibold text-slate-900">{user.username}</p>
-                  <p className="text-xs text-slate-500">{user.email}</p>
+                  <p className="text-xs text-slate-500">{user.alias}</p>
                 </div>
                 <input type="hidden" name="intent" value="logout" />
                 <button

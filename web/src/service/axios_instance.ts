@@ -1,10 +1,10 @@
 import axios from 'axios'
-import {useAppStore} from '../store'
+import { useAppStore } from '../store'; 
 
-const { token, setToken, openLogin} = useAppStore();
+const API_URL = import.meta.env.VITE_API_URL;
 
 const api = axios.create({
-  baseURL: 'http://159.89.148.62:8001',
+  baseURL: API_URL,
   headers: { 'Content-Type': 'application/json' }
 });
 
@@ -22,7 +22,7 @@ const processQueue = (error: any, tk: string | null = null) => {
 
 api.interceptors.request.use(
   (config) => {
-    const tk = token?.access_token
+    const tk = useAppStore.getState().token?.access_token
     if (tk) {
       config.headers.Authorization = `Bearer ${tk}`;
     }
@@ -53,10 +53,13 @@ api.interceptors.response.use(
       isRefreshing = true;
 
       try {
-        const res = await axios.post('http://159.89.148.62:8001/token');
+        const res = await axios.post(`${API_URL}/token`);
         const { access_token, refresh_token } = res.data;
 
-        setToken({access_token, refresh_token})
+        useAppStore.getState().setToken({
+            access_token: access_token,
+            refresh_token: refresh_token
+        });
         
         // Update the current failed request and process the queue
         api.defaults.headers.common['Authorization'] = `Bearer ${access_token}`;
@@ -65,8 +68,8 @@ api.interceptors.response.use(
         return api(originalRequest);
       } catch (refreshError) {
         processQueue(refreshError, null);
-        setToken(null)
-        openLogin()
+        useAppStore.getState().setToken(null)
+        useAppStore.getState().openLogin()
         return Promise.reject(refreshError);
       } finally {
         isRefreshing = false;

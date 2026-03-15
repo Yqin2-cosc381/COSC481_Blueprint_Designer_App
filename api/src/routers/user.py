@@ -21,7 +21,6 @@ class RefreshTokenRequest(BaseModel):
 async def login_for_access_token(
     form_data: OAuth2PasswordRequestForm = Depends(),db= Depends(get_database)
 ):
-    # 1. Validate user credentials (enterprise logic here)
     user = await authenticate_user(db,form_data.username, form_data.password)
     if not user:
         raise HTTPException(
@@ -29,7 +28,6 @@ async def login_for_access_token(
             detail="Incorrect username or password"
         )
     
-    # 2. Generate token pair
     access_token = create_access_token(data={"sub":  user["username"], "scopes": form_data.scopes})
     refresh_token = create_refresh_token(data={"sub":  user["username"]})
     
@@ -63,21 +61,21 @@ async def refresh_access_token(request: RefreshTokenRequest):
         raise HTTPException(status_code=401, detail="Refresh token expired or invalid")
 
 class UserCreate(BaseModel):
-    email: EmailStr
-    username: str = Field(..., min_length=3, max_length=50)
+    username: EmailStr
+    alias: str = Field(..., min_length=3, max_length=50)
     password: str = Field(..., min_length=8)
 
 PyObjectId = Annotated[str, BeforeValidator(str)]
 class UserResponse(BaseModel):
     id: PyObjectId = Field(alias="_id")
-    email: EmailStr
-    username: str
+    username: EmailStr
+    alias: str
     is_active: bool = True
 
 @router.post("/signup", response_model=UserResponse, status_code=status.HTTP_201_CREATED)
 async def signup(user_in: UserCreate, db= Depends(get_database)):
 
-    existing_user = await db.users.find_one({"email": user_in.email})
+    existing_user = await db.users.find_one({"username": user_in.username})
 
     if existing_user:
         raise HTTPException(
