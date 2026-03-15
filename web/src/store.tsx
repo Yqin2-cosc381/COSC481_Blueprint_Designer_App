@@ -1,0 +1,65 @@
+import { create } from 'zustand'
+import { authService } from "./service/auth"
+
+interface User {
+  username: string | null
+  email: string | null
+}
+
+interface Token {
+  access_token: string | null
+  refresh_token: string | null
+}
+
+interface appState {
+  isLoginOpen: boolean
+  isSignupOpen: boolean
+  user: User | null
+  token: Token | null
+  error: null
+  openLogin: () => void
+  closeLogin: () => void
+  openSignup: () => void
+  closeSignup: () => void
+  setUser: (user: any) => void
+  setToken: (token: any) => void
+  register: (data: any) => any
+  login: (data: any) => any
+}
+
+export const useAppStore = create<appState>((set) => ({
+  isLoginOpen: false,
+  isSignupOpen: false,
+  user: null,
+  token: null,
+  error: null,
+  // When opening one, ensure the other is closed
+  openLogin: () => set({ isLoginOpen: true, isSignupOpen: false }),
+  openSignup: () => set({ isSignupOpen: true, isLoginOpen: false }),
+  closeLogin: () => set({ isLoginOpen: false }),
+  closeSignup: () => set({ isSignupOpen: false }),
+  setUser: (user) => set({ user, isLoginOpen: false, isSignupOpen: false }),
+  setToken: (token) => set({ token }),
+  register: async (data: any) => {
+    set({ error: null });
+    try {
+      const { username, email } = await authService.signup(data);
+      set({ user: { username, email }, isSignupOpen: false });
+      return { success: true };
+    } catch (err: any) {
+      set({ error: err.message });
+      return { success: false, error: err.message };
+    }
+  },
+  login: async (data: any) => {
+    set({ error: null });
+    try {
+      const { access_token, refresh_token } = await authService.login(data);
+      set({ token: { access_token, refresh_token }, isLoginOpen: false });
+      return { success: true };
+    } catch (err: any) {
+      set({ error: err.message });
+      return { success: false, error: err.message };
+    }
+  },
+}));

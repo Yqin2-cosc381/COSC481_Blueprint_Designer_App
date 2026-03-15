@@ -1,7 +1,8 @@
-from pydantic import SecretStr,model_validator
+from pydantic import SecretStr,model_validator,field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from pathlib import Path
 from functools import lru_cache
+from typing import List,Union
 
 BASE_DIR = Path(__file__).resolve().parent
 class Settings(BaseSettings):
@@ -15,6 +16,19 @@ class Settings(BaseSettings):
     MONGO_URI: SecretStr|None = None
     ACCESS_TOKEN_SECRET: str|None= None
     REFRESH_TOKEN_SECRET: str|None= None
+    ALLOWED_ORIGINS: str|List[str] = ["http://localhost:8000"]
+
+    @field_validator("ALLOWED_ORIGINS", mode="before")
+    @classmethod
+    def assemble_cors_origins(cls, v: Union[str, List[str]]) -> List[str]:
+        if isinstance(v, str):
+            if v.startswith("[") and v.endswith("]"):
+                import json
+                return json.loads(v)
+            return [i.strip() for i in v.split(",")]
+        elif isinstance(v, (list, str)):
+            return v
+        raise ValueError(v)
 
     @model_validator(mode='after')
     def validate_mongo_config(self) -> 'Settings':

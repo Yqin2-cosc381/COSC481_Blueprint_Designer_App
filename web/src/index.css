@@ -65,6 +65,8 @@
 
 body {
   margin: 0;
+  overflow: auto !important;
+  pointer-events: auto !important;
 }
 
 h1,
@@ -110,3 +112,4 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+

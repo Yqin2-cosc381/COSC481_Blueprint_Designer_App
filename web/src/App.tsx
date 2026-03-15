@@ -1,9 +1,9 @@
-import React from "react"
 import SideBar from './sidebar'
 import Docker from './docker'
 import UserBar from './user'
+import SignupModel from './signup'
+import LoginPopup from './login'
 import './App.css'
-
 
 function App() {
   return (
@@ -22,6 +22,10 @@ function App() {
             <Docker></Docker>
           </div>
         </div>
+      </div>
+      <div>
+        <SignupModel/>
+        <LoginPopup/>
       </div>
     </div>
   )

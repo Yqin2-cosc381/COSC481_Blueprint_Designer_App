@@ -1,4 +1,4 @@
-import React, { useState } from "react"
+import { useState } from "react"
 import { Tabs, Tab, TabList, ListBox, ListBoxItem } from "@heroui/react"
 import { Files, FolderOpen, Save, Redo, Undo } from "lucide-react"
 
