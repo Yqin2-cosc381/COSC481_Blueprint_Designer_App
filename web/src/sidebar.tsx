@@ -17,9 +17,11 @@ export default function VSCodeSidebar() {
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       // 3. If the click is NOT inside the sidebar, reset the state
+      
       if (sidebarRef.current && !sidebarRef.current.contains(event.target as Node)) {
         setIsExpanded(false);
         setSelectedTab("none");
+        setIsCreatingProjectError(false)
       }
     };
 

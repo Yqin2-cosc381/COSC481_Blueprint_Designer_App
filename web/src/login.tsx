@@ -5,18 +5,18 @@ import axois_api from './service/axios_instance'
 const API_URL = import.meta.env.VITE_API_URL;
 
 export default function LoginPopup() {
-    const { error, isLoginOpen, closeLogin, login,setUser } = useAppStore();
+    const { error, isLoginOpen, closeLogin, login, setUser } = useAppStore();
     const handleLogin = async (_prevState: any, formData: FormData) => {
         const data = Object.fromEntries(formData);
         const result = await login({
-            username:data.user,
-            password:data.password
+            username: data.user,
+            password: data.password
         });
         console.log(result)
-        if (result.success){
+        if (result.success) {
             const profile = await axois_api.post(`${API_URL}/profile`)
             console.log(profile)
-            setUser({username:profile?.data?.username, alias:profile?.data?.alias})
+            setUser({ username: profile?.data?.username, alias: profile?.data?.alias })
             return { success: result.success }; // This becomes the new 'state'
         }
         return { success: false };
@@ -59,7 +59,7 @@ export default function LoginPopup() {
                                             </p>
                                         ) : (
                                             <p className="text-red-500 text-sm font-medium text-center">
-                                                {error? error:"Username or password doesn't match !"}
+                                                {error ? error :'' }
                                             </p>
                                         )
                                     )}

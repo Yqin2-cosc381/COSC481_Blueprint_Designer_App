@@ -105,7 +105,7 @@ export default function SignupPopup() {
                                             </p>
                                         ) : (
                                             <p className="text-red-500 text-sm font-medium text-center">
-                                                {error ? error : "Create Account Failure!"}
+                                                {error ? error : ''}
                                             </p>
                                         )
                                     )}

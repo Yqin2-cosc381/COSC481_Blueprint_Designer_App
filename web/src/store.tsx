@@ -16,8 +16,8 @@ interface appState {
   isSignupOpen: boolean
   user: User | null
   token: Token | null
-  error: string|null
-  project: string|null
+  error: string | null
+  project: string | null
   openLogin: () => void
   closeLogin: () => void
   openSignup: () => void
@@ -26,7 +26,7 @@ interface appState {
   setToken: (token: any) => void
   register: (data: any) => any
   login: (data: any) => any
-  setProject:(project:any)=>void
+  setProject: (project: any) => void
 }
 
 export const useAppStore = create<appState>((set) => ({
@@ -35,12 +35,12 @@ export const useAppStore = create<appState>((set) => ({
   user: null,
   token: null,
   error: null,
-  project:null,
+  project: null,
   // When opening one, ensure the other is closed
   openLogin: () => set({ isLoginOpen: true, isSignupOpen: false }),
   openSignup: () => set({ isSignupOpen: true, isLoginOpen: false }),
-  closeLogin: () => set({ isLoginOpen: false }),
-  closeSignup: () => set({ isSignupOpen: false }),
+  closeLogin: () => set({ isLoginOpen: false, error: null }),
+  closeSignup: () => set({ isSignupOpen: false, error: null }),
   setUser: (user) => set({ user, isLoginOpen: false, isSignupOpen: false }),
   setToken: (token) => set({ token }),
   setProject: (project) => set({ project }),
@@ -59,14 +59,15 @@ export const useAppStore = create<appState>((set) => ({
     set({ error: null });
     try {
       const { access_token, refresh_token } = await authService.login(data);
-      if (access_token){
+      if (access_token) {
         set({ token: { access_token, refresh_token }, isLoginOpen: false });
         return { success: true };
       }
-      return { success: false};
+      set({ error: "Username or password doesn't match !" });
+      return { success: false };
     } catch (err: any) {
       set({ error: err.message });
-      set({token:null})
+      set({ token: null })
       return { success: false, error: err.message };
     }
   },
