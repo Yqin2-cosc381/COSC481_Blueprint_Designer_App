@@ -1,16 +1,19 @@
-import { useState} from "react"
+import { useState } from "react"
 import { useAppStore } from "./store"
+import { Label } from "@heroui/react"
 
 export default function AuthNavbar() {
   // 1. useActionState handles the user data, the submission function, and loading state
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { user,openSignup,openLogin, setUser, setToken} = useAppStore();
+  const { project, user, openSignup, openLogin, setUser, setToken, setProject } = useAppStore();
+
   const handleSubmit = (formData: FormData) => {
     const data = Object.fromEntries(formData);
     console.log(data)
-    if (data.intent=="logout"){
+    if (data.intent == "logout") {
       setUser(null)
       setToken(null)
+      setProject(null)
     }
   };
 
@@ -25,8 +28,15 @@ export default function AuthNavbar() {
   };
 
   return (
-    <nav className="sticky top-0 z-50 flex items-center justify-end px-1 py-1 
+    <nav className="sticky top-0 z-50 flex items-center justify-between px-1 py-1 
                     bg-[#666666]">
+      <div className="flex-1 flex justify-start">
+        {project && (
+          <Label className="font-large text-white">
+            Current Project: {project}
+          </Label>
+        )}
+      </div>
       <form action={handleSubmit} className="flex items-center gap-3">
         {!user ? (
           <>
@@ -79,6 +89,8 @@ export default function AuthNavbar() {
           </div>
         )}
       </form>
+
+
     </nav>
   );
 }

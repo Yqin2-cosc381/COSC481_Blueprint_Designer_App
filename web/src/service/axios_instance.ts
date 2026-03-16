@@ -69,6 +69,7 @@ api.interceptors.response.use(
       } catch (refreshError) {
         processQueue(refreshError, null);
         useAppStore.getState().setToken(null)
+        useAppStore.getState().setUser(null)
         useAppStore.getState().openLogin()
         return Promise.reject(refreshError);
       } finally {

@@ -16,7 +16,8 @@ interface appState {
   isSignupOpen: boolean
   user: User | null
   token: Token | null
-  error: null
+  error: string|null
+  project: string|null
   openLogin: () => void
   closeLogin: () => void
   openSignup: () => void
@@ -25,6 +26,7 @@ interface appState {
   setToken: (token: any) => void
   register: (data: any) => any
   login: (data: any) => any
+  setProject:(project:any)=>void
 }
 
 export const useAppStore = create<appState>((set) => ({
@@ -33,6 +35,7 @@ export const useAppStore = create<appState>((set) => ({
   user: null,
   token: null,
   error: null,
+  project:null,
   // When opening one, ensure the other is closed
   openLogin: () => set({ isLoginOpen: true, isSignupOpen: false }),
   openSignup: () => set({ isSignupOpen: true, isLoginOpen: false }),
@@ -40,6 +43,7 @@ export const useAppStore = create<appState>((set) => ({
   closeSignup: () => set({ isSignupOpen: false }),
   setUser: (user) => set({ user, isLoginOpen: false, isSignupOpen: false }),
   setToken: (token) => set({ token }),
+  setProject: (project) => set({ project }),
   register: async (data: any) => {
     set({ error: null });
     try {

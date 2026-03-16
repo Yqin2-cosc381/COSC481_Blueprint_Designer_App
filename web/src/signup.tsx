@@ -1,4 +1,4 @@
-import { Modal, Button, Input, Label, Form, FieldError, TextField, Tooltip } from "@heroui/react";
+import { Modal, Button, Input, Label, Form, FieldError, TextField, Tooltip,Spinner} from "@heroui/react";
 import { useAppStore } from "./store";
 import { useActionState, useState, useMemo } from "react";
 
@@ -8,7 +8,7 @@ export default function SignupPopup() {
         const data = Object.fromEntries(formData);
         const result = await register(data);
         console.log(result)
-        if (result?.sucess){
+        if (result?.sucess) {
             setUser(result)
             return { success: result.success }; // This becomes the new 'state'
         }
@@ -34,7 +34,7 @@ export default function SignupPopup() {
     const isFormInvalid = useMemo(() => {
         // Validation fails if there is any error message
         if (emailError || userError || passwordError || confirmError) return true;
-        
+
         // Validation fails if required fields are empty
         if (!email || !user || !password || !password1) return true;
 
@@ -94,7 +94,8 @@ export default function SignupPopup() {
                                         type="submit"
                                         variant="primary" isDisabled={isFormInvalid}
                                     >
-                                        {isPending ? "Registering..." : "Register"}
+                                        {isPending && <Spinner size="sm" />}
+                                        <span>{isPending ? "Logging in..." : "Login"}</span>
                                     </Button>
 
                                     {state !== null && (
