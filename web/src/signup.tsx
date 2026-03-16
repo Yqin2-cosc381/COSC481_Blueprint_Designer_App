@@ -95,7 +95,7 @@ export default function SignupPopup() {
                                         variant="primary" isDisabled={isFormInvalid}
                                     >
                                         {isPending && <Spinner size="sm" />}
-                                        <span>{isPending ? "Logging in..." : "Login"}</span>
+                                        <span>{isPending ? "Registering..." : "Register"}</span>
                                     </Button>
 
                                     {state !== null && (
