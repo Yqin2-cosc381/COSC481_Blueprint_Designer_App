@@ -59,8 +59,11 @@ export const useAppStore = create<appState>((set) => ({
     set({ error: null });
     try {
       const { access_token, refresh_token } = await authService.login(data);
-      set({ token: { access_token, refresh_token }, isLoginOpen: false });
-      return { success: true };
+      if (access_token){
+        set({ token: { access_token, refresh_token }, isLoginOpen: false });
+        return { success: true };
+      }
+      return { success: false};
     } catch (err: any) {
       set({ error: err.message });
       set({token:null})

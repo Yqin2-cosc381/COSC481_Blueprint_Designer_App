@@ -13,7 +13,7 @@ export default function LoginPopup() {
             password:data.password
         });
         console.log(result)
-        if (result){
+        if (result.success){
             const profile = await axois_api.post(`${API_URL}/profile`)
             console.log(profile)
             setUser({username:profile?.data?.username, alias:profile?.data?.alias})
