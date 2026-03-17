@@ -1,0 +1,195 @@
+{
+  "house": {
+    "name": "Stress Test Manor",
+    "footprint": [
+      {
+        "x": 0,
+        "z": 0
+      },
+      {
+        "x": 90,
+        "z": 0
+      },
+      {
+        "x": 90,
+        "z": 50
+      },
+      {
+        "x": 0,
+        "z": 50
+      }
+    ],
+    "rooms": [
+      {
+        "name": "West Wing Ballroom",
+        "type": "ballroom",
+        "color": "#FFD700",
+        "vertices": [
+          {
+            "x": 0,
+            "z": 0
+          },
+          {
+            "x": 20,
+            "z": 0
+          },
+          {
+            "x": 20,
+            "z": 30
+          },
+          {
+            "x": 0,
+            "z": 30
+          }
+        ]
+      },
+      {
+        "name": "Grand Foyer",
+        "type": "foyer",
+        "color": "#C0C0C0",
+        "vertices": [
+          {
+            "x": 20,
+            "z": 0
+          },
+          {
+            "x": 40,
+            "z": 0
+          },
+          {
+            "x": 40,
+            "z": 15
+          },
+          {
+            "x": 20,
+            "z": 15
+          }
+        ]
+      },
+      {
+        "name": "Formal Dining",
+        "type": "dining_room",
+        "color": "#8B4513",
+        "vertices": [
+          {
+            "x": 40,
+            "z": 0
+          },
+          {
+            "x": 60,
+            "z": 0
+          },
+          {
+            "x": 60,
+            "z": 20
+          },
+          {
+            "x": 40,
+            "z": 20
+          }
+        ]
+      },
+      {
+        "name": "Long Gallery",
+        "type": "corridor",
+        "color": "#F5F5DC",
+        "vertices": [
+          {
+            "x": 20,
+            "z": 15
+          },
+          {
+            "x": 40,
+            "z": 15
+          },
+          {
+            "x": 40,
+            "z": 50
+          },
+          {
+            "x": 20,
+            "z": 50
+          }
+        ]
+      },
+      {
+        "name": "Master Suite",
+        "type": "bedroom",
+        "color": "#4169E1",
+        "vertices": [
+          {
+            "x": 0,
+            "z": 30
+          },
+          {
+            "x": 20,
+            "z": 30
+          },
+          {
+            "x": 20,
+            "z": 50
+          },
+          {
+            "x": 0,
+            "z": 50
+          }
+        ]
+      },
+      {
+        "name": "Grand Kitchen",
+        "type": "kitchen",
+        "color": "#FF0000",
+        "vertices": [
+          {
+            "x": 40,
+            "z": 20
+          },
+          {
+            "x": 70,
+            "z": 20
+          },
+          {
+            "x": 70,
+            "z": 50
+          },
+          {
+            "x": 55,
+            "z": 50
+          },
+          {
+            "x": 55,
+            "z": 35
+          },
+          {
+            "x": 40,
+            "z": 35
+          }
+        ]
+      },
+      {
+        "name": "Detached Guest House",
+        "type": "guest_house",
+        "color": "#708090",
+        "vertices": [
+          {
+            "x": 75,
+            "z": 5
+          },
+          {
+            "x": 90,
+            "z": 5
+          },
+          {
+            "x": 90,
+            "z": 20
+          },
+          {
+            "x": 75,
+            "z": 20
+          }
+        ]
+      }
+    ]
+  },
+  "verticalHeight": 3.0
+}

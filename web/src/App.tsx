@@ -3,6 +3,7 @@ import Docker from './docker'
 import UserBar from './user'
 import SignupModel from './signup'
 import LoginPopup from './login'
+import { UnityCanvas } from './unity'
 import './App.css'
 
 function App() {
@@ -13,19 +14,18 @@ function App() {
         <div className="h-[60px]">
           <UserBar></UserBar>
         </div>
-        <div className="flex-1 flex justify-start bg-[#ffffff]">
-          <main className="flex-grow">
-            <h1 className="text-2xl font-semibold">Blue Print Designer</h1>
-            In Progress to Integrate Unity
-          </main>
+        <div className="flex-1 flex justify-start bg-[#ffffff] overflow-hidden">
+          <div className="flex-1 relative">
+            <UnityCanvas />
+          </div>
           <div className="bg-blue-500 min-w-[200px] max-w-[10%] flex-grow">
             <Docker></Docker>
           </div>
         </div>
       </div>
       <div>
-        <SignupModel/>
-        <LoginPopup/>
+        <SignupModel />
+        <LoginPopup />
       </div>
     </div>
   )

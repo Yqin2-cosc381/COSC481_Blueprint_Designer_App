@@ -94,7 +94,7 @@ export default function VSCodeSidebar() {
         <Tabs.ListContainer>
           <TabList aria-label="Vertical tabs" className="flex h-full w-full w-[50px] bg-[#333333] border-r border-[#2b2b2b] flex flex-col items-start p-0 gap-0">
             <Tab id="New" className="h-12 w-full flex items-center justify-center rounded-none border-l-2 border-transparent data-[selected=true]:border-white data-[selected=true]:text-white">
-              <Files size={24} className="text-gray-400 group-data-[selected=true]:text-white" />
+              <Files size={24}  />
               New
 
             </Tab>
@@ -169,7 +169,7 @@ export default function VSCodeSidebar() {
                           key={proj.name}
                           id={proj.name} 
                           textValue={proj.name}
-                          className="px-4 py-1  rounded-none data-[hover=true]:!bg-[#2a2d2e] data-[selected=true]:!bg-[#37373d] data-[hover=true]:!text-red-500 text-[13px]"
+                          className="px-4 py-1  rounded-none data-[hover=true]:!bg-[#2a2d2e] data-[selected=true]:bg-[#37373d] data-[hover=true]:!text-red-500 text-[13px]"
                         >
                           {proj.name}
                         </ListBoxItem>
