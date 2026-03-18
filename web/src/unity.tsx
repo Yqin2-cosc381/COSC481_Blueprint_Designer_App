@@ -6,7 +6,7 @@ export function UnityCanvas() {
     dataUrl: `/build/blueprint2.data`,
     frameworkUrl: `/build/blueprint2.framework.js`,
     codeUrl: `/build/blueprint2.wasm`,
-    streamingAssetsUrl: `/build/StreamingAssets`
+    streamingAssetsUrl: `/StreamingAssets`
   });
 
   const progress = Math.round(loadingProgression * 100);
@@ -15,6 +15,7 @@ export function UnityCanvas() {
     <div className="relative w-full h-full bg-black overflow-hidden flex items-center justify-center">
       {/* 1. The Unity Component (Hidden until loaded to prevent "flicker") */}
       <Unity
+        tabIndex={1}
         unityProvider={unityProvider}
         style={{
           width: "100%",
