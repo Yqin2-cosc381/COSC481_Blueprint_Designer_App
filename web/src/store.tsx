@@ -41,7 +41,7 @@ export const useAppStore = create<appState>((set) => ({
   openSignup: () => set({ isSignupOpen: true, isLoginOpen: false }),
   closeLogin: () => set({ isLoginOpen: false, error: null }),
   closeSignup: () => set({ isSignupOpen: false, error: null }),
-  setUser: (user) => set({ user, isLoginOpen: false, isSignupOpen: false }),
+  setUser: (user) => set({ user, isLoginOpen: false, isSignupOpen: false, error:null}),
   setToken: (token) => set({ token }),
   setProject: (project) => set({ project }),
   register: async (data: any) => {
